@@ -35,3 +35,11 @@ channels:
       effs:
         eff_jpsi: {value: 1.41e-4, error: 4.7e-5}
         eff_psi2s: {value: 1.24e-4, error: 4.3e-5}
+    2023: 
+      lumi: {value: 24.225, error: 0.606}
+      yields:
+        n_jpsi: {value: 53776.39, error: 281.5}
+        n_psi2s: {value: 3333.82, error: 69.68}
+      effs:
+        eff_jpsi: {value: 1.83e-4, error: 6.1e-5}
+        eff_psi2s: {value: 1.24e-4, error: 4.3e-5} 

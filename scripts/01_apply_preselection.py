@@ -65,6 +65,8 @@ def process_file(file_info, config, base_output_dir, args):
     # Define Weights
     if is_data:
         df = df.Define('FONLLweight', '1.0') \
+               .Define('FONLLweight_Up', '0.0') \
+               .Define('FONLLweight_Down', '0.0') \
                .Define('trigger_sf_value', '1.0') \
                .Define('trigger_sf_error', '0.0') \
                .Define('total_weight', '1.0')
@@ -72,7 +74,9 @@ def process_file(file_info, config, base_output_dir, args):
         trig_sf_val, trig_sf_unc = build_sf_expression(config['trigger_sf_params']['bins'])
         
         if 'FONLLweight' not in [str(c) for c in df.GetColumnNames()]:
-             df = df.Define('FONLLweight', '1.0')
+             df = df.Define('FONLLweight', '1.0') \
+                    .Define('FONLLweight_Up', '0.0') \
+                    .Define('FONLLweight_Down', '0.0') 
 
         df = df.Define('trigger_sf_value', trig_sf_val) \
                .Define('trigger_sf_error', trig_sf_unc) \
@@ -87,7 +91,8 @@ def process_file(file_info, config, base_output_dir, args):
         declare_cpp_helper(trigger_data)
         
         # Define random assignment on the FULL dataset
-        df = df.Define('rand', 'gRandom->Rndm()') \
+        # df = df.Define('rand', 'gRandom->Rndm()') \
+        df = df.DefinePerSample('rand', 'gRandom->Rndm()') \
                .Define('assigned_path', 'assign_path(rand)')
 
         # Define individual pass columns
@@ -128,16 +133,18 @@ def process_file(file_info, config, base_output_dir, args):
     # -----------------------------------------------------------------------
     # STEP 2: SEQUENTIAL FILTERING
     # -----------------------------------------------------------------------
-    
     # A. Triplet Cuts
     df_triplet = df.Filter(config['preselection']['triplet'])
-    
+
     # B. Trigger Filter (Using the string prepared above)
     df_trig = df_triplet.Filter(trig_filter_string)
 
     # C. Preselection & Anti-D0
     df_presel = df_trig.Filter(config['preselection']['bdt_score'])
-    df_antid0 = df_presel.Filter(config['preselection']['anti_d0'])
+    # df_antid0 = df_presel.Filter(config['preselection']['anti_d0'])
+    # df_quad = df_antid0.Filter(config['preselection']['quadruplet'])
+    df_quad = df_presel.Filter(config['preselection']['quadruplet'])
+    
 
     # -----------------------------------------------------------------------
     # STEP 3: REGION LOOP (Branching Paths)
@@ -150,7 +157,14 @@ def process_file(file_info, config, base_output_dir, args):
     count_trig = df_trig.Sum('FONLLweight').GetValue()
     sow_trig = df_trig.Sum('total_weight').GetValue()
     sow_presel = df_presel.Sum('total_weight').GetValue()
-    sow_antid0 = df_antid0.Sum('total_weight').GetValue()
+
+    n_trig = df_trig.Count().GetValue()
+    n_presel = df_presel.Count().GetValue()
+    
+    # Check if total_weight is being redefined somehow
+
+    # sow_antid0 = df_antid0.Sum('total_weight').GetValue()
+    sow_quad = df_quad.Sum('total_weight').GetValue()
 
     for region in target_regions:
         # Determine output path
@@ -162,8 +176,14 @@ def process_file(file_info, config, base_output_dir, args):
         out_path = os.path.join(region_dir, out_name)
 
         # Apply Region-Specific Q2 Cut
+        if region == 'lowq2':
+            df_antid0 = df_quad.Filter(config['preselection']['anti_d0'])
+        else: 
+            df_antid0 = df_quad
         q2_cut_str = config['q2_cuts'].get(region, "1")
         df_final = df_antid0.Filter(q2_cut_str)
+       
+        sow_antid0 = df_antid0.Sum('total_weight').GetValue()
         
         # Count Final
         sow_final = df_final.Sum('total_weight').GetValue()
@@ -178,6 +198,7 @@ def process_file(file_info, config, base_output_dir, args):
             'After_Trigger': count_trig,
             'SumWeights_Trigger': sow_trig,
             'After_PreselBDT': sow_presel,
+            'After_Quadruplet': sow_quad,
             'After_AntiD0': sow_antid0,
             'After_Q2': sow_final
         })
@@ -195,7 +216,7 @@ if __name__ == "__main__":
     parser.add_argument('--samples', default='../config/samples.yml')
     parser.add_argument('--mode', choices=['mix', 'single'], default='mix')
     parser.add_argument('--target_trigger', default=None)
-    parser.add_argument('--output', default='../data/pre_bdt_ntuples')
+    parser.add_argument('--output', default='/eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/pre_bdt_ntuples')
     args = parser.parse_args()
 
     ROOT.ROOT.EnableImplicitMT()

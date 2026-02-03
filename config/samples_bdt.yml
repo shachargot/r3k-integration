@@ -1,0 +1,86 @@
+samples:
+  - name: data
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_data.root
+    is_data: True
+    regions: ["jpsi", "lowq2", "psi2s"]
+  - name: samesign_data
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_samesign_electrons.root
+    is_data: True
+    regions: ["jpsi", "lowq2", "psi2s"]
+
+  - name: rare
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_rare.root
+    is_data: False
+    regions: ["lowq2"]
+  - name: jpsi_resonant
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_jpsi.root
+    is_data: False
+    regions: ["jpsi", "lowq2"]
+  - name: psi2s_resonant
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_psi2s.root
+    is_data: False
+    regions: ["psi2s"]
+
+  - name: kstar_kee_rare
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_kstar_kaon.root
+    is_data: False
+    regions: ["lowq2"]
+  - name: kstar_piee_rare
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_kstar_pion.root
+    is_data: False
+    regions: ["lowq2"]
+  - name: kstar_kee_jpsi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_kstar_jpsi_kaon.root
+    is_data: False
+    regions: ["jpsi"]
+  - name: kstar_piee_jpsi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_kstar_jpsi_pion.root
+    is_data: False
+    regions: ["jpsi"]
+  - name: kstar_kee_psi2s
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_kstar_psi2s_kaon.root
+    is_data: False
+    regions: ["psi2s"]
+  - name: kstar_piee_psi2s
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_kstar_psi2s_pion.root
+    is_data: False
+    regions: ["psi2s"]
+
+  - name: k0star_kee_rare
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_k0star_kaon.root
+    is_data: False
+    regions: ["lowq2"]
+  - name: k0star_piee_rare
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_k0star_pion.root
+    is_data: False
+    regions: ["lowq2"]
+  - name: k0star_kee_jpsi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_k0star_jpsi_kaon.root
+    is_data: False
+    regions: ["jpsi"]
+  - name: k0star_piee_jpsi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_k0star_jpsi_pion.root
+    is_data: False
+    regions: ["jpsi"]
+  - name: k0star_kee_psi2s
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_k0star_psi2s_kaon.root
+    is_data: False
+    regions: ["psi2s"]
+  - name: k0star_piee_psi2s
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_k0star_psi2s_pion.root
+    is_data: False
+    regions: ["psi2s"]
+ 
+  - name: jpsipi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_jpsipi_jpsi_pion.root
+    is_data: False
+    regions: ["jpsi"]
+  - name: psi2spi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_psi2spi_psi2s_pion.root
+    is_data: False
+    regions: ["psi2s"]
+  - name: chic1_jpsi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-integration/post_bdt_ntuples/measurement_chic1_jpsi_kaon.root
+    is_data: False
+    regions: ["jpsi"]
+ 

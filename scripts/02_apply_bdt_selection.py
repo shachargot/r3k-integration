@@ -128,7 +128,7 @@ def process_step2(file_info, config, input_base_dir, args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Step 2: Apply Final BDT Selection")
     parser.add_argument('--config', default='../config/cuts.yml')
-    parser.add_argument('--samples', default='../config/samples.yml')
+    parser.add_argument('--samples', default='../config/samples_bdt.yml')
     
     parser.add_argument('--input_dir', required=True, help="Base directory containing scored files")
     
@@ -136,7 +136,7 @@ if __name__ == "__main__":
     parser.add_argument('--target_trigger', default=None, help="Required if mode=single")
     
     # Default matches your request
-    parser.add_argument('--bdt_suffix', default='_wScores', help="Suffix to match (without .root)")
+    parser.add_argument('--bdt_suffix', default='', help="Suffix to match (without .root)")
     
     args = parser.parse_args()
 
