@@ -84,3 +84,7 @@ samples:
     is_data: False
     regions: ["jpsi"]
 
+  # - name: kjpsi_2022
+  #   path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToKJPsi_preEE_test_MC_.root
+  #   is_data: False
+  #   regions: ["jpsi"]

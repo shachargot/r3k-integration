@@ -3,21 +3,41 @@ random_seed: 271996
 trigger:
   fractions:   # CHANGE FOR 2023
     # Format: [exclusive fraction, L1_Path, HLT_Path]
-    L1_11p0_HLT_6p5: [0.0888, "L1_DoubleEG11_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
-    L1_10p5_HLT_6p5: [0.0875, "L1_DoubleEG10p5_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
-    # L1_10p5_HLT_5p0: [0.00304, "L1_DoubleEG10p5_er1p2_dR_Max0p6", "HLT_DoubleEle5_eta1p22_mMax6"]
-    L1_9p0_HLT_6p0:  [0.0561, "L1_DoubleEG9_er1p2_dR_Max0p7", "HLT_DoubleEle6_eta1p22_mMax6"]
-    L1_8p5_HLT_5p5:  [0.0458, "L1_DoubleEG8p5_er1p2_dR_Max0p7", "HLT_DoubleEle5p5_eta1p22_mMax6"]
-    # L1_8p5_HLT_5p0:  [0.0199, "L1_DoubleEG8p5_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
-    L1_8p0_HLT_5p0:  [0.1238, "L1_DoubleEG8_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
-    L1_7p5_HLT_5p0:  [0.1007, "L1_DoubleEG7p5_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
-    L1_7p0_HLT_5p0:  [0.0949, "L1_DoubleEG7_er1p2_dR_Max0p8", "HLT_DoubleEle5_eta1p22_mMax6"]
-    L1_6p5_HLT_4p5:  [0.2382, "L1_DoubleEG6p5_er1p2_dR_Max0p8", "HLT_DoubleEle4p5_eta1p22_mMax6"]
-    L1_6p0_HLT_4p0:  [0.0817, "L1_DoubleEG6_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
-    # L1_5p5_HLT_6p0:  [0.00442, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle6_eta1p22_mMax6"]
-    L1_5p5_HLT_4p0:  [0.0788, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
-    L1_5p0_HLT_4p0:  [0.0035, "L1_DoubleEG5_er1p2_dR_Max0p9", "HLT_DoubleEle4_eta1p22_mMax6"]
-    # L1_4p5_HLT_4p0:  [0.000885, "L1_DoubleEG4p5_er1p2_dR_Max0p9", "HLT_DoubleEle4_eta1p22_mMax6"]
+    # L1_11p0_HLT_6p5: [0.0888, "L1_DoubleEG11_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
+    # L1_10p5_HLT_6p5: [0.0875, "L1_DoubleEG10p5_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
+    # L1_9p0_HLT_6p0:  [0.0561, "L1_DoubleEG9_er1p2_dR_Max0p7", "HLT_DoubleEle6_eta1p22_mMax6"]
+    # L1_8p5_HLT_5p5:  [0.0458, "L1_DoubleEG8p5_er1p2_dR_Max0p7", "HLT_DoubleEle5p5_eta1p22_mMax6"]
+    # L1_8p0_HLT_5p0:  [0.1238, "L1_DoubleEG8_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
+    # L1_7p5_HLT_5p0:  [0.1007, "L1_DoubleEG7p5_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
+    # L1_7p0_HLT_5p0:  [0.0949, "L1_DoubleEG7_er1p2_dR_Max0p8", "HLT_DoubleEle5_eta1p22_mMax6"]
+    # L1_6p5_HLT_4p5:  [0.2382, "L1_DoubleEG6p5_er1p2_dR_Max0p8", "HLT_DoubleEle4p5_eta1p22_mMax6"]
+    # L1_6p0_HLT_4p0:  [0.0817, "L1_DoubleEG6_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
+    # L1_5p5_HLT_4p0:  [0.0788, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
+    # L1_5p0_HLT_4p0:  [0.0035, "L1_DoubleEG5_er1p2_dR_Max0p9", "HLT_DoubleEle4_eta1p22_mMax6"]
+    
+    L1_11p0_HLT_10p0: [1.55E-03, "L1_DoubleEG11_er1p2_dR_Max0p6", "HLT_DoubleEle10_eta1p22_mMax6"]
+    L1_11p0_HLT_6p5: [7.89E-02, "L1_DoubleEG11_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
+    L1_10p5_HLT_10p0: [1.41E-04, "L1_DoubleEG10p5_er1p2_dR_Max0p6", "HLT_DoubleEle10_eta1p22_mMax6"] 
+    L1_10p5_HLT_6p5: [6.89E-02, "L1_DoubleEG10p5_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
+    L1_9p0_HLT_10p0:  [7.05E-05, "L1_DoubleEG9_er1p2_dR_Max0p7", "HLT_DoubleEle10_eta1p22_mMax6"]
+    L1_9p0_HLT_6p0:  [6.95E-02, "L1_DoubleEG9_er1p2_dR_Max0p7", "HLT_DoubleEle6_eta1p22_mMax6"]
+    L1_8p5_HLT_10p0:  [1.20E-03, "L1_DoubleEG8p5_er1p2_dR_Max0p7", "HLT_DoubleEle10_eta1p22_mMax6"]
+    L1_8p5_HLT_5p5:  [3.67E-02, "L1_DoubleEG8p5_er1p2_dR_Max0p7", "HLT_DoubleEle5p5_eta1p22_mMax6"]
+    L1_8p0_HLT_10p0:  [5.01E-03, "L1_DoubleEG8_er1p2_dR_Max0p7", "HLT_DoubleEle10_eta1p22_mMax6"]
+    L1_8p0_HLT_5p0:  [8.07E-02, "L1_DoubleEG8_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
+    L1_7p5_HLT_10p0:  [1.29E-02, "L1_DoubleEG7p5_er1p2_dR_Max0p7", "HLT_DoubleEle10_eta1p22_mMax6"]
+    L1_7p5_HLT_5p0:  [8.46E-02, "L1_DoubleEG7p5_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
+    L1_7p0_HLT_10p0:  [2.49E-02, "L1_DoubleEG7_er1p2_dR_Max0p8", "HLT_DoubleEle10_eta1p22_mMax6"]
+    L1_7p0_HLT_5p0:  [9.18E-02, "L1_DoubleEG7_er1p2_dR_Max0p8", "HLT_DoubleEle5_eta1p22_mMax6"]
+    L1_6p5_HLT_10p0:  [2.11E-02, "L1_DoubleEG6p5_er1p2_dR_Max0p8", "HLT_DoubleEle10_eta1p22_mMax6"]
+    L1_6p5_HLT_4p5:  [2.01E-01, "L1_DoubleEG6p5_er1p2_dR_Max0p8", "HLT_DoubleEle4p5_eta1p22_mMax6"]
+    L1_6p0_HLT_10p0:  [4.36E-02, "L1_DoubleEG6_er1p2_dR_Max0p8", "HLT_DoubleEle10_eta1p22_mMax6"]
+    L1_6p0_HLT_4p0:  [7.19E-02, "L1_DoubleEG6_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
+    L1_5p5_HLT_10p0:  [3.39E-02, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle10_eta1p22_mMax6"]
+    L1_5p5_HLT_5p0:  [9.17E-04, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle5_eta1p22_mMax6"]
+    L1_5p5_HLT_4p0:  [6.74E-02, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
+    L1_5p0_HLT_4p0:  [3.00E-03, "L1_DoubleEG5_er1p2_dR_Max0p9", "HLT_DoubleEle4_eta1p22_mMax6"]
+    L1_4p5_HLT_4p0:  [7.41E-04, "L1_DoubleEG4p5_er1p2_dR_Max0p9", "HLT_DoubleEle4_eta1p22_mMax6"]
 
 trigger_sf_params:  # CHANGE FOR 2023
   # [pt_min, pt_max, value, uncertainty]
@@ -46,4 +66,4 @@ q2_cuts:
 
 final_selection:
   bdt_branch: "bdt_score" 
-  cut_value: 0.997
+  cut_value: 0.998

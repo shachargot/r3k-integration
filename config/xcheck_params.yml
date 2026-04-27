@@ -38,8 +38,8 @@ channels:
     2023: 
       lumi: {value: 24.225, error: 0.606}
       yields:
-        n_jpsi: {value: 53776.39, error: 281.5}
-        n_psi2s: {value: 3333.82, error: 69.68}
+        n_jpsi: {value:  57818.81, error: 297.61}
+        n_psi2s: {value: 4351.86, error: 83.12}
       effs:
-        eff_jpsi: {value: 1.83e-4, error: 6.1e-5}
-        eff_psi2s: {value: 1.24e-4, error: 4.3e-5} 
+        eff_jpsi: {value: 1.58e-4, error: 5.3e-5}
+        eff_psi2s: {value: 1.29e-4, error: 4.5e-5} 

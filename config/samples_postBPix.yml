@@ -1,0 +1,23 @@
+samples:
+  - name: data
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/postBPix/data_2023/Run2023postBPix_.root
+    is_data: True
+    regions: ["none"]
+  - name: samesign_data
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/postBPix/data_2023/samesign_Run2023postBPix_.root
+    is_data: True
+    regions: ["none"]
+
+  - name: jpsi_resonant
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/postBPix/MC_2023/BuToKJPsi_MC_.root
+    is_data: False
+    regions: ["jpsi", "lowq2"]
+
+  - name: k0star_kee_jpsi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/postBPix/MC_2023/BdToK0starJPsi_KEE_MC_.root
+    is_data: False
+    regions: ["jpsi"]
+  - name: k0star_piee_jpsi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/postBPix/MC_2023/BdToK0starJPsi_PiEE_MC_.root
+    is_data: False
+    regions: ["jpsi"]

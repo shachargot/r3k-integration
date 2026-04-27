@@ -22,7 +22,7 @@ def get_sigma_unc(val1, val2, rounded=1):
 
 def main():
     parser = argparse.ArgumentParser(description="Quick R(K) cross-checks using yields and efficiencies.")
-    parser.add_argument("-c", "--config", type=str, required=True, help="Path to YAML config file")
+    parser.add_argument("-c", "--config", type=str, default="../config/xcheck_params.yml", help="Path to YAML config file")
     args = parser.parse_args()
 
     # 1. Load Configuration
