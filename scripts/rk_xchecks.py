@@ -23,6 +23,7 @@ def get_sigma_unc(val1, val2, rounded=1):
 def main():
     parser = argparse.ArgumentParser(description="Quick R(K) cross-checks using yields and efficiencies.")
     parser.add_argument("-c", "--config", type=str, default="../config/xcheck_params.yml", help="Path to YAML config file")
+    parser.add_argument('--singlepath', action='store_true', help="Single trigger path")
     args = parser.parse_args()
 
     # 1. Load Configuration
@@ -61,26 +62,29 @@ def main():
     mu18 = channels.mumu['2018']
     mu22 = channels.mumu['2022']
     ee22 = channels.ee['2022']
-    ee23 = channels.ee['2023']
+    if not args.singlepath:
+        ee23 = channels.ee['2023']
+    else:
+        ee23 = channels.ee['2023_singlepath']
 
     # --- Calculations ---
 
     # R(K) J/psi (2022)
     # Ratio of (Yield/Lumi)_mu / (Yield/Lumi)_e * (Eff_e / Eff_mu)
-    # _rk_jpsi_2022 = (
-    #     (mu22.yields.n_jpsi / mu22.lumi) / (ee22.yields.n_jpsi / ee22.lumi) *
-    #     (ee22.effs.eff_jpsi / mu22.effs.eff_jpsi)
-    # )
+    _rk_jpsi_2022 = (
+        (mu22.yields.n_jpsi / mu22.lumi) / (ee22.yields.n_jpsi / ee22.lumi) *
+        (ee22.effs.eff_jpsi / mu22.effs.eff_jpsi)
+    )
 
     # R(K) Psi(2S) (2022)
-    # _rk_psi2s_2022 = (
-    #     (mu22.yields.n_psi2s / mu22.lumi) / (ee22.yields.n_psi2s / ee22.lumi) *
-    #     (ee22.effs.eff_psi2s / mu22.effs.eff_psi2s)
-    # )
+    _rk_psi2s_2022 = (
+        (mu22.yields.n_psi2s / mu22.lumi) / (ee22.yields.n_psi2s / ee22.lumi) *
+        (ee22.effs.eff_psi2s / mu22.effs.eff_psi2s)
+    )
 
     # Double Ratio 2022: R(K) Psi(2S) / R(K) J/psi
     # This cancels out luminosity and many systematic uncertainties
-    # _rk_psi2s_jpsi_2022 = _rk_psi2s_2022 / _rk_jpsi_2022
+    _rk_psi2s_jpsi_2022 = _rk_psi2s_2022 / _rk_jpsi_2022
 
     # Mixed Era Checks (2018 Muons vs 2022 Electrons)
     # Useful for stability checks if 2022 muon data is suspect
@@ -96,7 +100,8 @@ def main():
 
     # Branching Fraction Ratios (Data vs PDG)
     # _ratio_psi2s_jpsi_mu_2022 = (mu22.yields.n_psi2s / mu22.yields.n_jpsi) * (mu22.effs.eff_jpsi / mu22.effs.eff_psi2s)
-    # _ratio_psi2s_jpsi_el_2022 = (ee22.yields.n_psi2s / ee22.yields.n_jpsi) * (ee22.effs.eff_jpsi / ee22.effs.eff_psi2s)
+    _ratio_psi2s_jpsi_el_2022 = (ee22.yields.n_psi2s / ee22.yields.n_jpsi) * (ee22.effs.eff_jpsi / ee22.effs.eff_psi2s)
+    ratio_psi2s_jpsi_el_2022 = f"{_ratio_psi2s_jpsi_el_2022.n:.3f} +/- {_ratio_psi2s_jpsi_el_2022.s:.3f}"
 
     # R(K) J/psi (2023)
     # Ratio of (Yield/Lumi)_mu / (Yield/Lumi)_e * (Eff_e / Eff_mu)
@@ -117,15 +122,15 @@ def main():
 
     # Mixed Era Checks (2018 Muons vs 2023 Electrons)
     # Useful for stability checks if 2022 muon data is suspect
-    _rk_jpsi_2018 = (
-        (mu18.yields.n_jpsi / mu18.lumi) / (ee23.yields.n_jpsi / ee23.lumi) *
-        (ee23.effs.eff_jpsi / mu18.effs.eff_jpsi)
-    )
-    _rk_psi2s_2018 = (
-        (mu18.yields.n_psi2s / mu18.lumi) / (ee23.yields.n_psi2s / ee23.lumi) *
-        (ee23.effs.eff_psi2s / mu18.effs.eff_psi2s)
-    )
-    _rk_psi2s_jpsi_2018 = _rk_psi2s_2018 / _rk_jpsi_2018
+    # _rk_jpsi_2018 = (
+    #     (mu18.yields.n_jpsi / mu18.lumi) / (ee23.yields.n_jpsi / ee23.lumi) *
+    #     (ee23.effs.eff_jpsi / mu18.effs.eff_jpsi)
+    # )
+    # _rk_psi2s_2018 = (
+    #     (mu18.yields.n_psi2s / mu18.lumi) / (ee23.yields.n_psi2s / ee23.lumi) *
+    #     (ee23.effs.eff_psi2s / mu18.effs.eff_psi2s)
+    # )
+    # _rk_psi2s_jpsi_2018 = _rk_psi2s_2018 / _rk_jpsi_2018
 
     # Branching Fraction Ratios (Data vs PDG)
     _ratio_psi2s_jpsi_mu_2022 = (mu22.yields.n_psi2s / mu22.yields.n_jpsi) * (mu22.effs.eff_jpsi / mu22.effs.eff_psi2s)
@@ -145,9 +150,30 @@ def main():
     l_double    = "Double Ratio"
     
     l_mu_ratio  = "Muons (2022)"
-    l_el_ratio  = "Electrons (2023)"
+    l_el_ratio  = "Electrons (2022)"
 
     ratio_psi2s_jpsi_el_2023 = f"{_ratio_psi2s_jpsi_el_2023.n:.3f} +/- {_ratio_psi2s_jpsi_el_2023.s:.3f}"
+
+    print(f"{'='*80}")
+    print(f"CROSS-CHECK RESULTS")
+    print(f"{'='*80}")
+
+    print('\n--- 2022 Electron + 2022 Muon ---')
+    print(f"{l_rk_jpsi:<{L_WIDTH}} : {str(_rk_jpsi_2022):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_jpsi_2022)}σ)")
+    print(f"{l_rk_psi2s:<{L_WIDTH}} : {str(_rk_psi2s_2022):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_psi2s_2022)}σ)")
+    print(f"{l_double:<{L_WIDTH}} : {str(_rk_psi2s_jpsi_2022):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_psi2s_jpsi_2022)}σ)")
+
+    # print('\n--- 2023 Electron + 2018 Muon ---')
+    # print(f"{l_rk_jpsi:<{L_WIDTH}} : {str(_rk_jpsi_2018):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_jpsi_2018)}?~C)")
+    # print(f"{l_rk_psi2s:<{L_WIDTH}} : {str(_rk_psi2s_2018):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_psi2s_2018)}?~C)")
+    # print(f"{l_double:<{L_WIDTH}} : {str(_rk_psi2s_jpsi_2018):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_psi2s_jpsi_2018)}?~C)")
+
+    print('\n--- Internal Ratios (\u03C8(2S) / J/\u03C8) ---')
+    print(f"{l_mu_ratio:<{L_WIDTH}} : {str(_ratio_psi2s_jpsi_mu_2022):<{V_WIDTH}} (PDG: {str(_pdg_ratio_mu)}, Pull: {get_sigma_unc(_pdg_ratio_mu, _ratio_psi2s_jpsi_mu_2022)}σ)")
+    print(f"{l_el_ratio:<{L_WIDTH}} : {ratio_psi2s_jpsi_el_2022:<{V_WIDTH}} (PDG: {str(_pdg_ratio_ee)}, Pull: {get_sigma_unc(_pdg_ratio_ee, _ratio_psi2s_jpsi_el_2022)}σ)")
+    print(f"{'='*80}")
+
+    l_el_ratio  = "Electrons (2023)"
 
     print(f"{'='*80}")
     print(f"CROSS-CHECK RESULTS")
@@ -158,10 +184,10 @@ def main():
     print(f"{l_rk_psi2s:<{L_WIDTH}} : {str(_rk_psi2s_2023):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_psi2s_2023)}σ)")
     print(f"{l_double:<{L_WIDTH}} : {str(_rk_psi2s_jpsi_2023):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_psi2s_jpsi_2023)}σ)")
 
-    print('\n--- 2023 Electron + 2018 Muon ---')
-    print(f"{l_rk_jpsi:<{L_WIDTH}} : {str(_rk_jpsi_2018):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_jpsi_2018)}σ)")
-    print(f"{l_rk_psi2s:<{L_WIDTH}} : {str(_rk_psi2s_2018):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_psi2s_2018)}σ)")
-    print(f"{l_double:<{L_WIDTH}} : {str(_rk_psi2s_jpsi_2018):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_psi2s_jpsi_2018)}σ)")
+    # print('\n--- 2023 Electron + 2018 Muon ---')
+    # print(f"{l_rk_jpsi:<{L_WIDTH}} : {str(_rk_jpsi_2018):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_jpsi_2018)}σ)")
+    # print(f"{l_rk_psi2s:<{L_WIDTH}} : {str(_rk_psi2s_2018):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_psi2s_2018)}σ)")
+    # print(f"{l_double:<{L_WIDTH}} : {str(_rk_psi2s_jpsi_2018):<{V_WIDTH}} (Pull from 1.0: {get_sigma_unc(ufloat(1,0), _rk_psi2s_jpsi_2018)}σ)")
 
     print('\n--- Internal Ratios (\u03C8(2S) / J/\u03C8) ---')
     print(f"{l_mu_ratio:<{L_WIDTH}} : {str(_ratio_psi2s_jpsi_mu_2022):<{V_WIDTH}} (PDG: {str(_pdg_ratio_mu)}, Pull: {get_sigma_unc(_pdg_ratio_mu, _ratio_psi2s_jpsi_mu_2022)}σ)")

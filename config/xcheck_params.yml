@@ -16,30 +16,39 @@ channels:
         n_jpsi: {value: 728000, error: 1000}
         n_psi2s: {value: 68300, error: 500}
       effs:
-        eff_jpsi: {value: 9.31e-4, error: 4e-6}
-        eff_psi2s: {value: 1.112e-3, error: 4e-6}
+        eff_jpsi: {value: 9.31e-4, error: 4.0e-6}
+        eff_psi2s: {value: 1.112e-3, error: 4.0e-6}
     2022:
       lumi: {value: 34.7486, error: 0.87}
       yields:
-        n_jpsi: {value: 3921547, error: 1641}
-        n_psi2s: {value: 376367, error: 611}
+        n_jpsi: {value: 3905876, error: 2173}
+        n_psi2s: {value: 363247, error: 624}
       effs:
-        eff_jpsi: {value: 0.00453, error: 0.00001}
-        eff_psi2s: {value: 0.00520, error: 0.00001}
+        eff_jpsi: {value: 42.66e-4, error: 0.06e-4}
+        eff_psi2s: {value: 49.01e-4, error: 0.07e-4}
   ee:
     2022:
-      lumi: {value: 18.1796, error: 0.45}
+      lumi: {value: 34.38, error: 0.86}
       yields:
-        n_jpsi: {value: 15897.61, error: 152.29}
-        n_psi2s: {value: 1126.6, error: 37.72}
+        n_jpsi: {value: 115579, error: 413}
+        n_psi2s: {value: 10196, error: 123}
       effs:
-        eff_jpsi: {value: 1.41e-4, error: 4.7e-5}
-        eff_psi2s: {value: 1.24e-4, error: 4.3e-5}
+        eff_jpsi: {value: 1.98E-04, error: 6.0E-06}
+        eff_psi2s: {value: 2.0E-04, error: 6.0E-06}
     2023: 
-      lumi: {value: 24.225, error: 0.606}
+      lumi: {value: 27.64, error: 0.69}
       yields:
-        n_jpsi: {value:  57818.81, error: 297.61}
-        n_psi2s: {value: 4351.86, error: 83.12}
+        n_jpsi: {value: 42965, error: 245}
+        n_psi2s: {value: 3583, error: 73}
       effs:
-        eff_jpsi: {value: 1.58e-4, error: 5.3e-5}
-        eff_psi2s: {value: 1.29e-4, error: 4.5e-5} 
+        eff_jpsi: {value: 7.3E-05, error: 2.8E-06}
+        eff_psi2s: {value: 7.73E-05, error: 3.0E-06} 
+    2023_singlepath:
+      lumi: {value: 1.22, error: 0.043}
+      yields:
+         n_jpsi: {value: 2578, error: 114}
+         n_psi2s: {value: 622, error: 30}
+      effs:
+         eff_jpsi: {value: 7.13E-05, error: 2.85E-06}
+         eff_psi2s: {value: 1.44e-04, error: 5.8e-06}
+

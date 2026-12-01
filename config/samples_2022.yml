@@ -1,0 +1,90 @@
+samples:
+  - name: data
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/data_2022/Run2022All_.root
+    is_data: True
+    regions: ["jpsi"] # , "psi2s", "lowq2"]
+  - name: samesign_data
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/data_2022/samesign_Run2022All_.root
+    is_data: True
+    regions: ["jpsi"] #, "psi2s", "lowq2"]
+
+  # - name: rare
+  #   path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToKEE_MC_.root
+  #   is_data: False
+  #   regions: ["lowq2"]
+  - name: jpsi_resonant
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToKJPsi_MC_.root
+    is_data: False
+    regions: ["jpsi"]
+  # - name: psi2s_resonant
+  #   path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToKPsi2S_MC_.root
+  #   is_data: False
+  #   regions: ["psi2s"]
+
+  # - name: kstar_kee_rare
+  #   path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToKstarEE_KEE_MC_.root
+  #   is_data: False
+  #   regions: ["lowq2"]
+  # - name: kstar_piee_rare
+  #   path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToKstarEE_PiEE_MC_.root
+  #   is_data: False
+  #   regions: ["lowq2"]
+  - name: kstar_kee_jpsi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToKstarJPsi_KEE_MC_.root
+    is_data: False
+    regions: ["jpsi"]
+  - name: kstar_piee_jpsi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToKstarJPsi_PiEE_MC_.root
+    is_data: False
+    regions: ["jpsi"]
+  # - name: kstar_kee_psi2s
+  #   path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToKstarPsi2S_KEE_MC_.root
+  #   is_data: False
+  #   regions: ["psi2s"]
+  # - name: kstar_piee_psi2s
+  #   path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToKstarPsi2S_PiEE_MC_.root
+  #   is_data: False
+  #   regions: ["psi2s"]
+
+  # - name: k0star_kee_rare
+  #   path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BdToK0starEE_KEE_MC_.root
+  #   is_data: False
+  #   regions: ["lowq2"]
+  # - name: k0star_piee_rare
+  #   path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BdToK0starEE_PiEE_MC_.root
+  #   is_data: False
+  #   regions: ["lowq2"]
+  - name: k0star_kee_jpsi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BdToK0starJPsi_KEE_MC_.root
+    is_data: False
+    regions: ["jpsi"]
+  - name: k0star_piee_jpsi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BdToK0starJPsi_PiEE_MC_.root
+    is_data: False
+    regions: ["jpsi"]
+  # - name: k0star_kee_psi2s
+  #   path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BdToK0starPsi2S_KEE_MC_.root
+  #   is_data: False
+  #   regions: ["psi2s"]
+  # - name: k0star_piee_psi2s
+  #   path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BdToK0starPsi2S_PiEE_MC_.root
+  #   is_data: False
+  #   regions: ["psi2s"]
+  
+  - name: jpsipi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToJPsiPi_MC_.root
+    is_data: False
+    regions: ["jpsi"]
+  # - name: psi2spi
+  #   path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToPsi2SPi_MC_.root
+  #   is_data: False
+  #   regions: ["psi2s"]
+  - name: chic1_jpsi
+    path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToKplusChiC1_MC_.root
+    is_data: False
+    regions: ["jpsi"]
+
+  # - name: kjpsi_2022
+  #   path: /eos/cms/store/group/phys_bphys/DiElectronX/sgottlie/r3k-preselBDT/MC_2022/BuToKJPsi_preEE_test_MC_.root
+  #   is_data: False
+  #   regions: ["jpsi"]

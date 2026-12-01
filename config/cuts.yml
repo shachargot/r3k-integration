@@ -3,60 +3,151 @@ random_seed: 271996
 trigger:
   fractions:   # CHANGE FOR 2023
     # Format: [exclusive fraction, L1_Path, HLT_Path]
-    # L1_11p0_HLT_6p5: [0.0888, "L1_DoubleEG11_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
-    # L1_10p5_HLT_6p5: [0.0875, "L1_DoubleEG10p5_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
-    # L1_9p0_HLT_6p0:  [0.0561, "L1_DoubleEG9_er1p2_dR_Max0p7", "HLT_DoubleEle6_eta1p22_mMax6"]
-    # L1_8p5_HLT_5p5:  [0.0458, "L1_DoubleEG8p5_er1p2_dR_Max0p7", "HLT_DoubleEle5p5_eta1p22_mMax6"]
-    # L1_8p0_HLT_5p0:  [0.1238, "L1_DoubleEG8_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
-    # L1_7p5_HLT_5p0:  [0.1007, "L1_DoubleEG7p5_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
-    # L1_7p0_HLT_5p0:  [0.0949, "L1_DoubleEG7_er1p2_dR_Max0p8", "HLT_DoubleEle5_eta1p22_mMax6"]
-    # L1_6p5_HLT_4p5:  [0.2382, "L1_DoubleEG6p5_er1p2_dR_Max0p8", "HLT_DoubleEle4p5_eta1p22_mMax6"]
-    # L1_6p0_HLT_4p0:  [0.0817, "L1_DoubleEG6_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
-    # L1_5p5_HLT_4p0:  [0.0788, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
-    # L1_5p0_HLT_4p0:  [0.0035, "L1_DoubleEG5_er1p2_dR_Max0p9", "HLT_DoubleEle4_eta1p22_mMax6"]
-    
-    L1_11p0_HLT_10p0: [1.55E-03, "L1_DoubleEG11_er1p2_dR_Max0p6", "HLT_DoubleEle10_eta1p22_mMax6"]
-    L1_11p0_HLT_6p5: [7.89E-02, "L1_DoubleEG11_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
-    L1_10p5_HLT_10p0: [1.41E-04, "L1_DoubleEG10p5_er1p2_dR_Max0p6", "HLT_DoubleEle10_eta1p22_mMax6"] 
-    L1_10p5_HLT_6p5: [6.89E-02, "L1_DoubleEG10p5_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
-    L1_9p0_HLT_10p0:  [7.05E-05, "L1_DoubleEG9_er1p2_dR_Max0p7", "HLT_DoubleEle10_eta1p22_mMax6"]
-    L1_9p0_HLT_6p0:  [6.95E-02, "L1_DoubleEG9_er1p2_dR_Max0p7", "HLT_DoubleEle6_eta1p22_mMax6"]
-    L1_8p5_HLT_10p0:  [1.20E-03, "L1_DoubleEG8p5_er1p2_dR_Max0p7", "HLT_DoubleEle10_eta1p22_mMax6"]
-    L1_8p5_HLT_5p5:  [3.67E-02, "L1_DoubleEG8p5_er1p2_dR_Max0p7", "HLT_DoubleEle5p5_eta1p22_mMax6"]
-    L1_8p0_HLT_10p0:  [5.01E-03, "L1_DoubleEG8_er1p2_dR_Max0p7", "HLT_DoubleEle10_eta1p22_mMax6"]
-    L1_8p0_HLT_5p0:  [8.07E-02, "L1_DoubleEG8_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
-    L1_7p5_HLT_10p0:  [1.29E-02, "L1_DoubleEG7p5_er1p2_dR_Max0p7", "HLT_DoubleEle10_eta1p22_mMax6"]
-    L1_7p5_HLT_5p0:  [8.46E-02, "L1_DoubleEG7p5_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
-    L1_7p0_HLT_10p0:  [2.49E-02, "L1_DoubleEG7_er1p2_dR_Max0p8", "HLT_DoubleEle10_eta1p22_mMax6"]
-    L1_7p0_HLT_5p0:  [9.18E-02, "L1_DoubleEG7_er1p2_dR_Max0p8", "HLT_DoubleEle5_eta1p22_mMax6"]
-    L1_6p5_HLT_10p0:  [2.11E-02, "L1_DoubleEG6p5_er1p2_dR_Max0p8", "HLT_DoubleEle10_eta1p22_mMax6"]
-    L1_6p5_HLT_4p5:  [2.01E-01, "L1_DoubleEG6p5_er1p2_dR_Max0p8", "HLT_DoubleEle4p5_eta1p22_mMax6"]
-    L1_6p0_HLT_10p0:  [4.36E-02, "L1_DoubleEG6_er1p2_dR_Max0p8", "HLT_DoubleEle10_eta1p22_mMax6"]
-    L1_6p0_HLT_4p0:  [7.19E-02, "L1_DoubleEG6_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
-    L1_5p5_HLT_10p0:  [3.39E-02, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle10_eta1p22_mMax6"]
-    L1_5p5_HLT_5p0:  [9.17E-04, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle5_eta1p22_mMax6"]
-    L1_5p5_HLT_4p0:  [6.74E-02, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
-    L1_5p0_HLT_4p0:  [3.00E-03, "L1_DoubleEG5_er1p2_dR_Max0p9", "HLT_DoubleEle4_eta1p22_mMax6"]
-    L1_4p5_HLT_4p0:  [7.41E-04, "L1_DoubleEG4p5_er1p2_dR_Max0p9", "HLT_DoubleEle4_eta1p22_mMax6"]
+    "2023":
+        L1_11p0_HLT_6p5: [0.1284, "L1_DoubleEG11_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
+        L1_10p5_HLT_6p5: [0.1594, "L1_DoubleEG10p5_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
+        L1_9p0_HLT_6p0:  [0.0503, "L1_DoubleEG9_er1p2_dR_Max0p7", "HLT_DoubleEle6_eta1p22_mMax6"]
+        L1_8p5_HLT_5p5:  [0.0479, "L1_DoubleEG8p5_er1p2_dR_Max0p7", "HLT_DoubleEle5p5_eta1p22_mMax6"]
+        L1_8p0_HLT_10p0:  [0.0195, "L1_DoubleEG8_er1p2_dR_Max0p7", "HLT_DoubleEle10_eta1p22_mMax6"]
+        L1_8p0_HLT_5p0:  [0.0773, "L1_DoubleEG8_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
+        L1_7p5_HLT_5p0:  [0.0667, "L1_DoubleEG7p5_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
+        L1_7p0_HLT_10p0:  [0.0417, "L1_DoubleEG7_er1p2_dR_Max0p8", "HLT_DoubleEle10_eta1p22_mMax6"]
+        L1_7p0_HLT_5p0:  [0.1099, "L1_DoubleEG7_er1p2_dR_Max0p8", "HLT_DoubleEle5_eta1p22_mMax6"]
+        L1_6p5_HLT_10p0:  [0.0335, "L1_DoubleEG6p5_er1p2_dR_Max0p8", "HLT_DoubleEle10_eta1p22_mMax6"]
+        L1_6p5_HLT_4p5:  [0.1149, "L1_DoubleEG6p5_er1p2_dR_Max0p8", "HLT_DoubleEle4p5_eta1p22_mMax6"]
+        L1_6p0_HLT_10p0:  [0.0172, "L1_DoubleEG6_er1p2_dR_Max0p8", "HLT_DoubleEle10_eta1p22_mMax6"]
+        L1_6p0_HLT_4p0:  [0.0598, "L1_DoubleEG6_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
+        L1_5p5_HLT_10p0:  [0.0292, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle10_eta1p22_mMax6"]
+        L1_5p5_HLT_4p0:  [0.0442, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
+    "2022":
+        L1_11p0_HLT_6p5: [0.051, "L1_DoubleEG11_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
+        L1_10p5_HLT_6p5: [0.070, "L1_DoubleEG10p5_er1p2_dR_Max0p6", "HLT_DoubleEle6p5_eta1p22_mMax6"]
+        L1_10p5_HLT_5p0: [0.003, "L1_DoubleEG10p5_er1p2_dR_Max0p6", "HLT_DoubleEle5_eta1p22_mMax6"]
+        L1_9p0_HLT_6p0:  [0.314, "L1_DoubleEG9_er1p2_dR_Max0p7", "HLT_DoubleEle6_eta1p22_mMax6"]
+        L1_8p5_HLT_5p5:  [0.048, "L1_DoubleEG8p5_er1p2_dR_Max0p7", "HLT_DoubleEle5p5_eta1p22_mMax6"]
+        L1_8p5_HLT_5p0:  [0.02, "L1_DoubleEG8p5_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
+        L1_8p0_HLT_5p0:  [0.180, "L1_DoubleEG8_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
+        L1_7p5_HLT_5p0:  [0.041, "L1_DoubleEG7p5_er1p2_dR_Max0p7", "HLT_DoubleEle5_eta1p22_mMax6"]
+        L1_7p0_HLT_5p0:  [0.078, "L1_DoubleEG7_er1p2_dR_Max0p8", "HLT_DoubleEle5_eta1p22_mMax6"]
+        L1_6p5_HLT_4p5:  [0.098, "L1_DoubleEG6p5_er1p2_dR_Max0p8", "HLT_DoubleEle4p5_eta1p22_mMax6"]
+        L1_6p0_HLT_4p0:  [0.072, "L1_DoubleEG6_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
+        L1_5p5_HLT_6p0:  [0.004, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle6_eta1p22_mMax6"]
+        L1_5p5_HLT_4p0:  [0.019, "L1_DoubleEG5p5_er1p2_dR_Max0p8", "HLT_DoubleEle4_eta1p22_mMax6"]
+    preEE:
+        L1_11p0_HLT_6p5: [0.0098, L1_DoubleEG11_er1p2_dR_Max0p6, HLT_DoubleEle6p5_eta1p22_mMax6]
+        L1_10p5_HLT_6p5: [0.1447, L1_DoubleEG10p5_er1p2_dR_Max0p6, HLT_DoubleEle6p5_eta1p22_mMax6]
+        L1_10p5_HLT_5p0: [0.0131, L1_DoubleEG10p5_er1p2_dR_Max0p6, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_9p0_HLT_6p0: [0.0, L1_DoubleEG9_er1p2_dR_Max0p7, HLT_DoubleEle6_eta1p22_mMax6]
+        L1_8p5_HLT_5p5: [0.0, L1_DoubleEG8p5_er1p2_dR_Max0p7, HLT_DoubleEle5p5_eta1p22_mMax6]
+        L1_8p5_HLT_5p0: [0.0877, L1_DoubleEG8p5_er1p2_dR_Max0p7, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_8p0_HLT_5p0: [0.501, L1_DoubleEG8_er1p2_dR_Max0p7, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_7p5_HLT_5p0: [0.0, L1_DoubleEG7p5_er1p2_dR_Max0p7, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_7p0_HLT_5p0: [0.029, L1_DoubleEG7_er1p2_dR_Max0p8, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_6p5_HLT_4p5: [0.1218, L1_DoubleEG6p5_er1p2_dR_Max0p8, HLT_DoubleEle4p5_eta1p22_mMax6]
+        L1_6p0_HLT_4p0: [0.0729, L1_DoubleEG6_er1p2_dR_Max0p8, HLT_DoubleEle4_eta1p22_mMax6]
+        L1_5p5_HLT_6p0: [0.0199, L1_DoubleEG5p5_er1p2_dR_Max0p8, HLT_DoubleEle6_eta1p22_mMax6]
+        L1_5p5_HLT_4p0: [0.0001, L1_DoubleEG5p5_er1p2_dR_Max0p8, HLT_DoubleEle4_eta1p22_mMax6]
+    postEE:
+        L1_11p0_HLT_6p5: [0.0628, L1_DoubleEG11_er1p2_dR_Max0p6, HLT_DoubleEle6p5_eta1p22_mMax6]
+        L1_10p5_HLT_6p5: [0.0478, L1_DoubleEG10p5_er1p2_dR_Max0p6, HLT_DoubleEle6p5_eta1p22_mMax6]
+        L1_10p5_HLT_5p0: [0.0, L1_DoubleEG10p5_er1p2_dR_Max0p6, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_9p0_HLT_6p0: [0.406, L1_DoubleEG9_er1p2_dR_Max0p7, HLT_DoubleEle6_eta1p22_mMax6]
+        L1_8p5_HLT_5p5: [0.062, L1_DoubleEG8p5_er1p2_dR_Max0p7, HLT_DoubleEle5p5_eta1p22_mMax6]
+        L1_8p5_HLT_5p0: [0.0, L1_DoubleEG8p5_er1p2_dR_Max0p7, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_8p0_HLT_5p0: [0.0866, L1_DoubleEG8_er1p2_dR_Max0p7, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_7p5_HLT_5p0: [0.0536, L1_DoubleEG7p5_er1p2_dR_Max0p7, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_7p0_HLT_5p0: [0.0928, L1_DoubleEG7_er1p2_dR_Max0p8, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_6p5_HLT_4p5: [0.0917, L1_DoubleEG6p5_er1p2_dR_Max0p8, HLT_DoubleEle4p5_eta1p22_mMax6]
+        L1_6p0_HLT_4p0: [0.0724, L1_DoubleEG6_er1p2_dR_Max0p8, HLT_DoubleEle4_eta1p22_mMax6]
+        L1_5p5_HLT_6p0: [0.0, L1_DoubleEG5p5_er1p2_dR_Max0p8, HLT_DoubleEle6_eta1p22_mMax6]
+        L1_5p5_HLT_4p0: [0.0244, L1_DoubleEG5p5_er1p2_dR_Max0p8, HLT_DoubleEle4_eta1p22_mMax6]
+        
+    preBPix:
+        L1_11p0_HLT_6p5: [0.0732, L1_DoubleEG11_er1p2_dR_Max0p6, HLT_DoubleEle6p5_eta1p22_mMax6]
+        L1_10p5_HLT_6p5: [0.1198, L1_DoubleEG10p5_er1p2_dR_Max0p6, HLT_DoubleEle6p5_eta1p22_mMax6]
+        L1_9p0_HLT_6p0: [0.0647, L1_DoubleEG9_er1p2_dR_Max0p7, HLT_DoubleEle6_eta1p22_mMax6]
+        L1_8p5_HLT_5p5: [0.059, L1_DoubleEG8p5_er1p2_dR_Max0p7, HLT_DoubleEle5p5_eta1p22_mMax6]
+        L1_8p0_HLT_10p0: [0.0309, L1_DoubleEG8_er1p2_dR_Max0p7, HLT_DoubleEle10_eta1p22_mMax6]
+        L1_8p0_HLT_5p0: [0.0884, L1_DoubleEG8_er1p2_dR_Max0p7, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_7p5_HLT_5p0: [0.0689, L1_DoubleEG7p5_er1p2_dR_Max0p7, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_7p0_HLT_10p0: [0.066, L1_DoubleEG7_er1p2_dR_Max0p8, HLT_DoubleEle10_eta1p22_mMax6]
+        L1_7p0_HLT_5p0: [0.1085, L1_DoubleEG7_er1p2_dR_Max0p8, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_6p5_HLT_10p0: [0.053, L1_DoubleEG6p5_er1p2_dR_Max0p8, HLT_DoubleEle10_eta1p22_mMax6]
+        L1_6p5_HLT_4p5: [0.12, L1_DoubleEG6p5_er1p2_dR_Max0p8, HLT_DoubleEle4p5_eta1p22_mMax6]
+        L1_6p0_HLT_10p0: [0.0085, L1_DoubleEG6_er1p2_dR_Max0p8, HLT_DoubleEle10_eta1p22_mMax6]
+        L1_6p0_HLT_4p0: [0.0657, L1_DoubleEG6_er1p2_dR_Max0p8, HLT_DoubleEle4_eta1p22_mMax6]
+        L1_5p5_HLT_10p0: [0.0316, L1_DoubleEG5p5_er1p2_dR_Max0p8, HLT_DoubleEle10_eta1p22_mMax6]
+        L1_5p5_HLT_4p0: [0.0417, L1_DoubleEG5p5_er1p2_dR_Max0p8, HLT_DoubleEle4_eta1p22_mMax6]
+    postBPix:
+        L1_11p0_HLT_6p5: [0.2372, L1_DoubleEG11_er1p2_dR_Max0p6, HLT_DoubleEle6p5_eta1p22_mMax6]
+        L1_10p5_HLT_6p5: [0.2415, L1_DoubleEG10p5_er1p2_dR_Max0p6, HLT_DoubleEle6p5_eta1p22_mMax6]
+        L1_9p0_HLT_6p0: [0.0269, L1_DoubleEG9_er1p2_dR_Max0p7, HLT_DoubleEle6_eta1p22_mMax6]
+        L1_8p5_HLT_5p5: [0.0304, L1_DoubleEG8p5_er1p2_dR_Max0p7, HLT_DoubleEle5p5_eta1p22_mMax6]
+        L1_8p0_HLT_10p0: [0.0, L1_DoubleEG8_er1p2_dR_Max0p7, HLT_DoubleEle10_eta1p22_mMax6]
+        L1_8p0_HLT_5p0: [0.0616, L1_DoubleEG8_er1p2_dR_Max0p7, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_7p5_HLT_5p0: [0.0668, L1_DoubleEG7p5_er1p2_dR_Max0p7, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_7p0_HLT_10p0: [0.0, L1_DoubleEG7_er1p2_dR_Max0p8, HLT_DoubleEle10_eta1p22_mMax6]
+        L1_7p0_HLT_5p0: [0.119, L1_DoubleEG7_er1p2_dR_Max0p8, HLT_DoubleEle5_eta1p22_mMax6]
+        L1_6p5_HLT_10p0: [0.0, L1_DoubleEG6p5_er1p2_dR_Max0p8, HLT_DoubleEle10_eta1p22_mMax6]
+        L1_6p5_HLT_4p5: [0.1127, L1_DoubleEG6p5_er1p2_dR_Max0p8, HLT_DoubleEle4p5_eta1p22_mMax6]
+        L1_6p0_HLT_10p0: [0.0, L1_DoubleEG6_er1p2_dR_Max0p8, HLT_DoubleEle10_eta1p22_mMax6]
+        L1_6p0_HLT_4p0: [0.0528, L1_DoubleEG6_er1p2_dR_Max0p8, HLT_DoubleEle4_eta1p22_mMax6]
+        L1_5p5_HLT_10p0: [0.0, L1_DoubleEG5p5_er1p2_dR_Max0p8, HLT_DoubleEle10_eta1p22_mMax6]
+        L1_5p5_HLT_4p0: [0.051, L1_DoubleEG5p5_er1p2_dR_Max0p8, HLT_DoubleEle4_eta1p22_mMax6]
+
+
+trigger_sf_file: ../config/trigsf_2023.yml
 
 trigger_sf_params:  # CHANGE FOR 2023
   # [pt_min, pt_max, value, uncertainty]
   # Note: 'inf' is valid in YAML for infinity
   bins:
-    - [5.0, 7.0, 1.563, 0.269]
-    - [7.0, 8.0, 1.158, 0.206]
-    - [8.0, 9.0, 0.975, 0.179]
-    - [9.0, 10.0, 0.858, 0.189]
-    - [10.0, 11.0, 0.873, 0.264]
-    - [11.0, 12.0, 0.873, 0.328]
-    - [12.0, 13.0, 1.453, 0.446]
-    - [13.0, inf, 1.525, 0.574]
+       - [1, inf, 1.0, 0.0]
+  #     L1_11p0_HLT_6p5
+  #     - [5, 11, 2.35, 0.86]
+  #     - [11, inf, 1.25, 0.62]
+  #     L1_10p5_HLT_6p5
+  #     - [5, 10.5, 2.18, 1.02]
+  #     - [10.5, inf, 0.94, 0.46]
+  #     L1_7p5_HLT_5p0:
+  #       - [5, 7, 2.98, 1.05]
+  #       - [7, 9, 1.47, 0.52]
+  #       - [9, 12, 1.04, 0.41]
+  #       - [12, inf, 1.31, 1.24]
+  #     L1_6p5_HLT_4p5:
+  #       - [4.5, 6.5, 0.68, 0.49]
+  #       - [6.5, 9, 1.7, 0.57]
+  #       - [9, 12, 2.1, 0.88]
+  #       - [12, inf, 2.54, 1.5]
+  #      L1_6p0_HLT_4p0:
+  #        - [4, 6, 2.693,  0.901]
+  #        - [6, 12, 1.119, 0.4]
+  #        - [12, inf, 2.754, 1.89]
+  #     New trigger_OR
+  #     - [5.0, 7.0, 1.265, 0.303]
+  #     - [7.0, 8.0, 1.506, 0.366]
+  #     - [8.0, 9.0, 1.39, 0.304]
+  #     - [9.0, 10.0, 1.21, 0.306]
+  #     - [10.0, 12.0, 1.252, 0.335]
+  #     - [12.0, inf, 1.314, 0.37]
+  #     Old trigger_OR
+  #     - [5.0, 7.0, 1.563, 0.269]
+  #     - [7.0, 8.0, 1.158, 0.206]
+  #     - [8.0, 9.0, 0.975, 0.179]
+  #     - [9.0, 10.0, 0.858, 0.189]
+  #     - [10.0, 11.0, 0.873, 0.264]
+  #     - [11.0, 12.0, 0.873, 0.328]
+  #     - [12.0, 13.0, 1.453, 0.446]
+  #     - [13.0, inf, 1.525, 0.574]
 
 preselection:
-  triplet: "BToKEE_svprob > 0.0001 && BToKEE_fit_l1_pt > 5. && BToKEE_fit_l2_pt > 5. && BToKEE_fit_mass > 4.5 && BToKEE_fit_mass < 6. && BToKEE_fit_pt > 1.75"
-  bdt_score: "Presel_BDT > -3.4"
+  triplet: "BToKEE_svprob > 0.0001 && BToKEE_fit_l1_pt > 5. && BToKEE_fit_l2_pt > 5. && BToKEE_fit_mass > 4.5 && BToKEE_fit_mass < 6 && BToKEE_fit_pt > 1.75"
+  # triplet: "1"
+  # bdt_score: "Presel_BDT > -3.4"
+  bdt_score: "1"
   anti_d0: "BToKEE_D0_mass_LepToK_KToPi > 2. && BToKEE_D0_mass_LepToPi_KToK > 2."
-  quadruplet: "BToKEE_quad_BDT == -99."
+  quadruplet: "1"
+  # quadruplet: "BToKEE_quad_BDT == -99."
 
 q2_cuts:
   jpsi:  "BToKEE_mll_fullfit > 2.9 && BToKEE_mll_fullfit < 3.2"
@@ -67,3 +158,7 @@ q2_cuts:
 final_selection:
   bdt_branch: "bdt_score" 
   cut_value: 0.998
+  # mass_cut: "Bmass > 4.75 && Bmass < 5.7"
+  # cutset: "Bpt>15&&L1pt>5&&L2pt>5&&std::abs(L1eta)<1.4&&std::abs(L2eta)<1.4&&Bprob>0.0001&&Kpt>1&&BsLxy>4&&Bcos>0.999"
+  mass_cut: "BToKEE_fit_mass > 4.5 && BToKEE_fit_mass < 5.7"
+  cutset: "BToKEE_fit_pt>15 && BToKEE_fit_l1_pt>5 && BToKEE_fit_l2_pt>5 && TMath::Abs(BToKEE_fit_l1_eta)<1.4 && TMath::Abs(BToKEE_fit_l2_eta)<1.4 && BToKEE_fit_cos2D>0.999 && BToKEE_svprob>0.0001 && BToKEE_fit_k_pt>1 && BToKEE_l_xy_sig>4 && BToKEE_l1_LooseId && BToKEE_l2_LooseId" 

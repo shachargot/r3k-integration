@@ -3,6 +3,14 @@ import os
 import yaml
 import pandas as pd
 import argparse
+import signal, sys
+
+def _hard_exit(sig, frame):
+    print("\nInterrupted, exiting.", file=sys.stderr)
+    sys.stdout.flush()
+    os._exit(130)   # skips Python/ROOT teardown that would segfault
+
+signal.signal(signal.SIGINT, _hard_exit)
 
 def find_scored_file(input_base_dir, region, sample_name, core_filename, suffix, trig_tag):
     """
@@ -84,16 +92,22 @@ def process_step2(file_info, config, input_base_dir, args):
             continue
             
         # 2. Apply Selection
-        df = ROOT.RDataFrame("mytree", input_path)
+
+        # df = ROOT.RDataFrame("mytree", input_path)
+        df = ROOT.RDataFrame("Events", input_path)
         
         cols = [str(c) for c in df.GetColumnNames()]
-        if bdt_branch not in cols:
-            print(f"  [Error] Branch '{bdt_branch}' not found in {input_path}!")
-            continue
+        if not args.cutset:
+            if bdt_branch not in cols:
+                print(f"  [Error] Branch '{bdt_branch}' not found in {input_path}!")
+                continue
 
-        # Apply Global Cut
-        cut_expression = f"{bdt_branch} > {global_cut}"
-        df_final = df.Filter(cut_expression)
+            # Apply Global Cut
+            cut_expression = f"{bdt_branch} > {global_cut}" + "&&" + config['final_selection']['mass_cut'] 
+            df_final = df.Filter(cut_expression)
+        else:
+            cut_expression = config['final_selection']['cutset'] + "&&" + config['final_selection']['mass_cut']
+            df_final = df.Filter(cut_expression)
         
         # 3. Count
         if 'total_weight' not in cols:
@@ -101,25 +115,39 @@ def process_step2(file_info, config, input_base_dir, args):
              # This is risky, but allows code to run if weights are missing.
              # Better to warn.
              print(f"  [Error] 'total_weight' missing in {input_path}. Counts will be raw!")
-             sow_before = df.Count().GetValue()
-             sow_final = df_final.Count().GetValue()
+             r_before = df.Count()
+             r_final = df_final.Count()
         else:
-             sow_before = df.Sum('total_weight').GetValue()
-             sow_final = df_final.Sum('total_weight').GetValue()
+             r_before = df.Sum('total_weight')
+             r_final = df_final.Sum('total_weight')
+
+        sow_before = r_before.GetValue()   # single event loop fills both
+        sow_final  = r_final.GetValue()
         
         # Efficiency Check
         eff = 0.0
         if sow_before > 0:
             eff = sow_final / sow_before
 
-        results.append({
-            'Sample Name': sample_name,
-            'Region': region,
-            'Trigger_Mode': args.trigger_mode,
-            'BDT_Cut_Value': global_cut,
-            'SoW_Pre_BDT': sow_before,     
-            'SoW_Post_BDT': sow_final
-        })
+        if not args.cutset:
+            entry = {
+                'Sample Name': sample_name,
+                'Region': region,
+                'Trigger_Mode': args.trigger_mode,
+                'BDT_Cut_Value': global_cut,
+                'SoW_Pre_BDT': sow_before,
+                'SoW_Post_BDT': sow_final
+            }
+        else:
+            entry = {
+                'Sample Name': sample_name,
+                'Region': region,
+                'Trigger_Mode': args.trigger_mode,
+                'SoW_Pre_Cutset': sow_before,
+                'SoW_Post_Cutset': sow_final
+            }
+    
+        results.append(entry)
         
         print(f"  -> Region: {region} | Found: {os.path.basename(input_path)} | Eff: {eff:.2%}")
 
@@ -137,6 +165,8 @@ if __name__ == "__main__":
     
     # Default matches your request
     parser.add_argument('--bdt_suffix', default='', help="Suffix to match (without .root)")
+    parser.add_argument('--cutset', action='store_true', help="Use cutset")
+    parser.add_argument('--era', choices=['2022', '2023', 'preEE', 'postEE', 'preBPix', 'postBPix'], default='2023')
     
     args = parser.parse_args()
 
@@ -158,6 +188,9 @@ if __name__ == "__main__":
         all_results.extend(res)
 
     os.makedirs('../data/logs', exist_ok=True)
-    log_name = f'cutflow_step2_{args.trigger_tag}.csv'
+    if args.cutset:
+        log_name = f'cutflow_step2_{args.trigger_tag}_cutset_{args.era}.csv'
+    else:
+        log_name = f'cutflow_step2_{args.trigger_tag}_{args.era}.csv'
     pd.DataFrame(all_results).to_csv(os.path.join('../data/logs', log_name), index=False)
     print(f"\nStep 2 Log saved to ../data/logs/{log_name}")
